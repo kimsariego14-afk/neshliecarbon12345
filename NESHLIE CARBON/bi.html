@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PEDAL FASTER. The Modern Bicycle Magazine</title>
+    <style>
+        /* --- Variables & Reset --- */
+        :root {
+            --color-dark-bg: #3c3c3c; /* Background ng page */
+            --color-feature-bg: #323232; /* Background ng main feature block */
+            --color-text-primary: #f0f0f0; /* Maliwanag na text */
+            --color-text-gray: #a8a8a8; /* Muted text at navigation */
+            --color-accent: #e96738; /* Kulay orange (branding) */
+            --font-family-primary: 'Arial', sans-serif;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: var(--font-family-primary);
+            background-color: var(--color-dark-bg);
+            color: var(--color-text-primary);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 20px 40px;
+            background-color: var(--color-dark-bg);
+        }
+
+        .logo-container {
+            line-height: 1.1;
+        }
+        
+        .logo-container h1 {
+            font-weight: bold;
+            font-size: 1.8em;
+            letter-spacing: 1px;
+            color: var(--color-accent);
+            text-transform: uppercase;
+        }
+        
+        .logo-container p {
+            display: block;
+            font-size: 0.7em;
+            font-weight: normal;
+            color: var(--color-text-gray);
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        nav a {
+            color: var(--color-text-gray);
+            margin-left: 20px;
+            text-decoration: none;
+            font-size: 0.9em;
+            text-transform: lowercase;
+        }
+        
+        nav a:hover {
+            color: var(--color-text-primary);
+        }
+
+        /* --- Featured Article Section (Hero) --- */
+        .hero-section {
+            background-color: var(--color-feature-bg);
+            margin-top: 0;
+            padding: 40px 0;
+            position: relative; 
+            overflow: hidden;
+        }
+
+        
+
+        .featured {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            /* 3 bahagi para sa larawan, 2 bahagi para sa teksto */
+            grid-template-columns: 3fr 2fr; 
+            gap: 40px;
+            align-items: start;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .featured .image {
+            overflow: hidden;
+            height: 400px; 
+        }
+        
+        
+        /* Larawan ng bike, naka-position para magkasya sa masked area */
+        .image-inner-mask img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 50%; 
+            display: block;
+        }
+
+        .featured .content {
+            padding-top: 10px;
+        }
+
+        .featured .content h2 {
+            font-weight: normal;
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            color: var(--color-text-primary);
+        }
+
+        .featured .content .date {
+            font-size: 0.8em;
+            color: var(--color-text-gray);
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        /* Ang Orange Seal/Icon */
+        .featured-seal {
+            float: right;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: var(--color-accent);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--color-feature-bg);
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-left: 15px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .featured .content p {
+            margin-bottom: 15px;
+            color: var(--color-text-gray);
+            font-size: 0.9em;
+        }
+
+        .featured .content a {
+            color: var(--color-accent);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* --- More Articles Section --- */
+        .more-articles-wrapper {
+             max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 40px;
+        }
+        
+        .more-articles h3 {
+            font-weight: normal;
+            font-size: 1.2em;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #555;
+            padding-bottom: 5px;
+            color: var(--color-text-primary);
+        }
+
+        .more-articles-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); 
+            gap: 30px 20px;
+        }
+
+        .article-card {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .article-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            display: block;
+            margin-bottom: 10px;
+            /* Placeholder styles for thumbnails */
+            background-color: #505050; 
+            border-radius: 0;
+        }
+
+        /* Placeholder style for the 'Sketchbook' image (ikalawang card) */
+        .article-card:nth-child(2) img {
+            background-color: #6d645e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2em;
+            color: rgba(255, 255, 255, 0.4);
+            font-style: italic;
+        }
+
+        .article-card p {
+            line-height: 1.3;
+            font-size: 0.9em; 
+            color: var(--color-text-primary);
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .article-card .meta-link {
+            font-size: 0.75em; 
+            color: var(--color-text-gray);
+            display: block;
+            font-weight: normal;
+            margin-top: 5px;
+            line-height: 1.2;
+        }
+        
+        .article-card:hover p, .article-card:hover .meta-link {
+            color: var(--color-accent);
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.8em;
+            color: var(--color-text-gray);
+            border-top: 1px solid #555;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-container">
+    <h1 style="color: var(--accent);">PEDAL FASTER.</h1>
+    <p>THE MODERN BICYCLE MAGAZINE</p>
+  </div>
+  <nav>
+    <a href="#">home</a> /
+    <a href="#">news</a> /
+    <a href="#">archives</a> /
+    <a href="#">about</a> /
+    <a href="#">contact</a>
+  </nav>
+</header>
+
+<div class="hero-section">
+    <div class="triangle-overlay"></div> 
+    
+    <section class="featured">
+        <div class="image">
+            <div class="image-inner-mask">
+                <img src="BIKE123.png" alt="Featured Fixed Gear Bike">
+            </div>
+        </div>
+        <div class="content">
+            <h2>FIXED GEAR FOREVER</h2>
+            <p class="date">3 November 2025</p>
+            
+            <p>The veloheld combines minimalist design with superb quality. Devoid of excessive graphics and gear shift components, the veloheld product range delights with its beauty and simplicity. The black and white (yin and yang) bicycles feature a short wheelbase, a single gear and a narrow handlebar—all you need to explore the city streets.</p>
+            <p>For those who want to create their bike themselves, the veloheld frames come in three sizes and two colours and are the perfect starting point. <a href="#">Continue reading...</a></p>
+        </div>
+    </section>
+</div>
+
+<div class="more-articles-wrapper">
+  <section class="more-articles">
+    <h3>MORE ARTICLES</h3>
+    <div class="more-articles-grid">
+      
+      <a href="#" class="article-card">
+        <img src="article3.png" alt="Fixed Gear View">
+        <p>On the Road: From the fixed gear fanatic's point of view</p>
+        <span class="meta-link">Brand History: Pashley Cycles - hand-built in England</span>
+        <span class="meta-link">Frame Wars: Innovations in cycle manufacture and repair</span>
+      </a>
+      
+      <a href="#" class="article-card">
+        <img src="article2.png" alt="Sketchbook">
+        <p>Touring Diary: A sketchbook in your basket</p>
+        <span class="meta-link">Top Ten Newcomers for 20xx: A peak at what's to come</span>
+        <span class="meta-link">InnerTube: The best cycling videos on the web</span>
+      </a>
+      
+      <a href="#" class="article-card">
+        <img src="article1.png" alt="Bike Baskets">
+        <p>Product Review: All baskets were not created equal</p>
+        <span class="meta-link">Going Public: Out & about with the founder of Public</span>
+        <span class="meta-link">Cycle Lane Defence: Know your rights</span>
+      </a>
+      
+      <a href="#" class="article-card">
+        <img src="article4.png" alt="Schwinn Spitfire">
+        <p>Bicycle Hall of Fame: The 1958 Schwinn Spitfire</p>
+        <span class="meta-link">Reader Survey: Share your thoughts with us!</span>
+        <span class="meta-link">Chain Gang: The evolution of the humble bike chain</span>
+      </a>
+      
+    </div>
+  </section>
+</div>
+
+  <footer>
+   Submitted by Neshlie O. Carbon | Copyright &copy; 2025
+</footer>
+
+
+</body>
+</html>
